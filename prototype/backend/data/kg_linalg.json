@@ -1,0 +1,136 @@
+{
+  "subject": "线性代数",
+  "chapter": "矩阵与向量空间",
+  "nodes": [
+    {
+      "id": "la_matrix",
+      "name": "矩阵与基本运算",
+      "requires": [],
+      "summary": "矩阵是 m×n 数表，支持加法、数乘、乘法与转置；矩阵乘法不满足交换律。",
+      "pitfall": "误以为 AB=BA。",
+      "items": [
+        {
+          "q": "矩阵乘法一般？",
+          "options": [
+            "可交换",
+            "不可交换",
+            "必为零",
+            "必为方阵"
+          ],
+          "answer": 1,
+          "explain": "AB≠BA 一般成立。"
+        }
+      ]
+    },
+    {
+      "id": "la_determinant",
+      "name": "行列式",
+      "requires": [
+        "la_matrix"
+      ],
+      "summary": "方阵的行列式刻画线性变换的体积缩放，为 0 时矩阵不可逆。",
+      "pitfall": "把行列式与矩阵绝对值混淆。",
+      "items": [
+        {
+          "q": "det(A)=0 说明 A？",
+          "options": [
+            "可逆",
+            "不可逆",
+            "对称",
+            "正交"
+          ],
+          "answer": 1,
+          "explain": "不可逆。"
+        }
+      ]
+    },
+    {
+      "id": "la_rank",
+      "name": "矩阵的秩",
+      "requires": [
+        "la_matrix"
+      ],
+      "summary": "矩阵的秩等于行（列）向量组的极大线性无关组所含向量个数，也等于非零奇异值的个数。",
+      "pitfall": "把秩与阶数混淆。",
+      "items": [
+        {
+          "q": "秩等于？",
+          "options": [
+            "行数",
+            "列数",
+            "极大无关组向量数",
+            "非零元素数"
+          ],
+          "answer": 2,
+          "explain": "极大线性无关组的向量数。"
+        }
+      ]
+    },
+    {
+      "id": "la_eigen",
+      "name": "特征值与特征向量",
+      "requires": [
+        "la_determinant"
+      ],
+      "summary": "若 Ax=λx（x≠0），λ 为特征值、x 为特征向量，由特征方程 det(λI−A)=0 求解。",
+      "pitfall": "忘记特征向量必须非零。",
+      "items": [
+        {
+          "q": "特征向量可以？",
+          "options": [
+            "为零向量",
+            "非零向量",
+            "任意向量",
+            "仅单位向量"
+          ],
+          "answer": 1,
+          "explain": "特征向量非零。"
+        }
+      ]
+    },
+    {
+      "id": "la_inverse",
+      "name": "逆矩阵",
+      "requires": [
+        "la_determinant"
+      ],
+      "summary": "方阵 A 可逆当且仅当 det(A)≠0，A⁻¹=adj(A)/det(A)。",
+      "pitfall": "对非方阵求逆。",
+      "items": [
+        {
+          "q": "A 可逆的充要条件？",
+          "options": [
+            "det(A)=0",
+            "det(A)≠0",
+            "A 对称",
+            "A 对角"
+          ],
+          "answer": 1,
+          "explain": "det(A)≠0。"
+        }
+      ]
+    },
+    {
+      "id": "la_vector_space",
+      "name": "向量空间与基",
+      "requires": [
+        "la_rank"
+      ],
+      "summary": "向量空间是满足八条公理的集合，基是极大线性无关组，维数是基中向量个数。",
+      "pitfall": "把生成组当成基（未验证无关性）。",
+      "items": [
+        {
+          "q": "基要求？",
+          "options": [
+            "仅生成",
+            "仅无关",
+            "生成且无关",
+            "向量最多"
+          ],
+          "answer": 2,
+          "explain": "生成且线性无关。"
+        }
+      ]
+    }
+  ]
+}
