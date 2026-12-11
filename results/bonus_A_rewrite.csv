@@ -1,0 +1,3 @@
+﻿原查询,改写前 Top-3,改写前命中片段,改写后,改写后命中片段,改写方式
+正负交替的级数什么时候收敛,× 未命中,series_convergence|power_series|p_series,√ 命中,alternating_series|comparison_test|series_concept,同义词扩展：正负交替、交替
+只看每一项越来越小就断定能加起来是有限的数吗,× 未命中,calc_integral|ds_tree|ds_traversal,√ 命中,series_concept|harmonic_series|alternating_series,同义词扩展：每一项越来越小
