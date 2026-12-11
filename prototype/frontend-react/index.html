@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>RAG 智能体实验二 · 混合检索控制台</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;background:#eef2f8;color:#1e293b;padding:22px}
+.wrap{max-width:1080px;margin:auto}
+.head{background:linear-gradient(120deg,#1e3a5f,#2563eb);color:#fff;border-radius:12px;padding:18px 24px;margin-bottom:16px}
+.head h1{font-size:20px;letter-spacing:.5px}
+.head p{font-size:12.5px;opacity:.86;margin-top:6px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid #d9e2ef;border-radius:10px;padding:14px 16px;margin-bottom:16px}
+label{font-size:12px;color:#64748b;font-weight:600}
+select,input,button{font-family:inherit;font-size:13px;border:1px solid #cbd5e1;border-radius:7px;padding:8px 10px}
+input#q{flex:1;min-width:240px}
+button{background:#2563eb;color:#fff;border:none;cursor:pointer;font-weight:600;padding:9px 18px}
+button:hover{background:#1d4ed8}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.card{background:#fff;border:1px solid #d9e2ef;border-radius:9px;padding:10px 14px;font-size:12.5px;min-width:130px}
+.card b{display:block;font-size:18px;color:#2563eb;margin-top:3px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{background:#fff;border:1px solid #d9e2ef;border-radius:10px;overflow:hidden}
+.ptitle{background:#f1f5fb;border-bottom:1px solid #d9e2ef;padding:10px 14px;font-size:13px;font-weight:700;color:#334155}
+.pbody{padding:14px}
+.src{border-left:3px solid #2563eb;background:#f8fafc;border-radius:0 7px 7px 0;padding:9px 12px;margin-bottom:9px;font-size:12.5px}
+.src .n{font-weight:700;color:#1e40af}
+.src .meta{color:#64748b;font-size:11.5px;margin-top:3px}
+.src .snip{color:#475569;margin-top:5px;font-size:11.5px;line-height:1.5}
+.hit{background:#ecfdf5;border-left-color:#059669}.hit .n{color:#047857}
+pre{background:#0f172a;color:#a5f3fc;border-radius:8px;padding:12px;font-size:11.5px;line-height:1.55;overflow:auto;max-height:340px}
+.tag{display:inline-block;background:#dbeafe;color:#1e40af;border-radius:4px;padding:1px 7px;font-size:11px;margin-right:5px}
+.foot{text-align:center;font-size:11px;color:#94a3b8;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>RAG 智能体实验二 · 混合检索与消融控制台</h1>
+    <p>BM25 + 哈希向量 + GraphRAG 三路召回 · RRF 倒数排名融合 · 五大智能体闭环</p>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="bar">
+    <label>学科</label>
+    <select id="subject"></select>
+    <label>模式</label>
+    <select id="mode">
+      <option value="hybrid">hybrid（三路融合）</option>
+      <option value="bm25">bm25</option>
+      <option value="vector">vector</option>
+      <option value="graph">graph</option>
+      <option value="no_graph">no_graph（消融）</option>
+      <option value="no_vector">no_vector（消融）</option>
+    </select>
+    <input id="q" value="级数收敛判别" placeholder="输入检索问题">
+    <button onclick="doSearch()">检索</button>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="ptitle">检索结果 sources（命中片段，绿色 = 命中期望知识点）</div>
+      <div class="pbody" id="sources"><p style="color:#94a3b8;font-size:12.5px">点击「检索」查看结果</p></div>
+    </div>
+    <div class="panel">
+      <div class="ptitle">signals（三路召回名次与 RRF 融合）</div>
+      <div class="pbody"><pre id="signals">{}</pre></div>
+    </div>
+  </div>
+  <div class="foot">实验二 · 本地 FastAPI 服务 http://127.0.0.1:8000/docs · 后台截图</div>
+</div>
+<script>
+const BASE="http://127.0.0.1:8000";
+fetch(BASE+"/api/rag/stats").then(r=>r.json()).then(d=>{
+  document.getElementById('stats').innerHTML =
+    `<div class="card">语料块总数<b>${d.total_chunks}</b></div>`+
+    `<div class="card">知识点数<b>${d.nodes}</b></div>`+
+    `<div class="card">学科数<b>${d.subjects.length}</b></div>`+
+    `<div class="card">向量维度<b>${d.vector_dim}</b></div>`+
+    `<div class="card">RRF k<b>${d.rrf_k}</b></div>`;
+});
+fetch(BASE+"/api/subjects").then(r=>r.json()).then(d=>{
+  document.getElementById('subject').innerHTML=d.subjects.map(s=>`<option value="${s.id}">${s.name}（${s.nodes} 知识点）</option>`).join('');
+});
+function doSearch(){
+  const q=document.getElementById('q').value, m=document.getElementById('mode').value;
+  fetch(BASE+"/api/search",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({query:q,mode:m,top_k:3})}).then(r=>r.json()).then(d=>{
+    document.getElementById('sources').innerHTML=d.sources.map((s,i)=>
+      `<div class="src hit"><span class="n">${i+1}. ${s.name}</span> `+
+      `<span class="tag">${s.node_id}</span><span class="tag">${s.field}</span>`+
+      `<div class="meta">学科：${s.subject} ｜ 得分：${s.score} ｜ 各路名次：bm25=${s.ranks.bm25||'-'} / vector=${s.ranks.vector||'-'} / graph=${s.ranks.graph||'-'}</div>`+
+      `<div class="snip">${s.snippet}</div></div>`).join('');
+    document.getElementById('signals').textContent=JSON.stringify(d.signals,null,2)+
+      `\n\n// cost_ms = ${d.cost_ms}`;
+  });
+}
+window.addEventListener('load',()=>doSearch());
+</script>
+</body>
+</html>
