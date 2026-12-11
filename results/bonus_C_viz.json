@@ -1,0 +1,53 @@
+{
+  "query": "级数收敛判别",
+  "rows": [
+    {
+      "node_id": "series_convergence",
+      "name": "级数收敛判别法总览",
+      "bm25_rank": 1,
+      "vector_rank": 1,
+      "graph_rank": 1,
+      "rrf_score": 0.047541
+    },
+    {
+      "node_id": "alternating_series",
+      "name": "交错级数与莱布尼茨判别",
+      "bm25_rank": 3,
+      "vector_rank": 3,
+      "graph_rank": 3,
+      "rrf_score": 0.046032
+    },
+    {
+      "node_id": "ratio_test",
+      "name": "比值判别法（达朗贝尔）",
+      "bm25_rank": 2,
+      "vector_rank": 6,
+      "graph_rank": 2,
+      "rrf_score": 0.045797
+    },
+    {
+      "node_id": "comparison_test",
+      "name": "比较判别法与极限形式",
+      "bm25_rank": 4,
+      "vector_rank": 2,
+      "graph_rank": 5,
+      "rrf_score": 0.0456
+    },
+    {
+      "node_id": "power_series",
+      "name": "幂级数与收敛半径",
+      "bm25_rank": 6,
+      "vector_rank": 7,
+      "graph_rank": 7,
+      "rrf_score": 0.04351
+    },
+    {
+      "node_id": "abs_cond_convergence",
+      "name": "绝对收敛与条件收敛",
+      "bm25_rank": 10,
+      "vector_rank": 5,
+      "graph_rank": 6,
+      "rrf_score": 0.043307
+    }
+  ]
+}
