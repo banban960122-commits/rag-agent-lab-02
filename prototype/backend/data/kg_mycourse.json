@@ -1,0 +1,136 @@
+{
+  "subject": "数据结构（新增课程）",
+  "chapter": "树与图",
+  "nodes": [
+    {
+      "id": "ds_tree",
+      "name": "树与二叉树",
+      "requires": [],
+      "summary": "树是 n 个结点的有限集合，有且仅有一个根；二叉树每个结点至多两个子树，分左右。",
+      "pitfall": "把普通树与二叉树混淆，忽略左右子树有序性。",
+      "items": [
+        {
+          "q": "二叉树第 i 层最多结点数？",
+          "options": [
+            "2^i",
+            "2^(i-1)",
+            "i",
+            "2i"
+          ],
+          "answer": 1,
+          "explain": "第 i 层最多 2^(i-1) 个。"
+        }
+      ]
+    },
+    {
+      "id": "ds_traversal",
+      "name": "二叉树的遍历",
+      "requires": [
+        "ds_tree"
+      ],
+      "summary": "前序（根左右）、中序（左根右）、后序（左右根）与层序遍历；已知中序加前/后序可唯一确定二叉树。",
+      "pitfall": "只给前序与后序就试图唯一确定二叉树。",
+      "items": [
+        {
+          "q": "唯一确定二叉树需要？",
+          "options": [
+            "前序+后序",
+            "中序+前序",
+            "层序+后序",
+            "仅中序"
+          ],
+          "answer": 1,
+          "explain": "中序配合前序或后序。"
+        }
+      ]
+    },
+    {
+      "id": "ds_bst",
+      "name": "二叉搜索树",
+      "requires": [
+        "ds_tree"
+      ],
+      "summary": "二叉搜索树左子树所有值小于根、右子树所有值大于根，中序遍历得到有序序列，查找均摊 O(log n)。",
+      "pitfall": "退化成单链表时仍按 O(log n) 估计性能。",
+      "items": [
+        {
+          "q": "BST 中序遍历结果？",
+          "options": [
+            "无序",
+            "递增有序",
+            "递减",
+            "层序"
+          ],
+          "answer": 1,
+          "explain": "中序遍历递增有序。"
+        }
+      ]
+    },
+    {
+      "id": "ds_heap",
+      "name": "堆与优先队列",
+      "requires": [
+        "ds_tree"
+      ],
+      "summary": "堆是完全二叉树且满足父结点不小于（大根堆）或不大于（小根堆）子结点，插入删除为 O(log n)。",
+      "pitfall": "把堆当作有序数组，误以为可 O(1) 找任意元素。",
+      "items": [
+        {
+          "q": "堆顶元素是？",
+          "options": [
+            "最小值或最大值",
+            "中位值",
+            "随机值",
+            "最后插入值"
+          ],
+          "answer": 0,
+          "explain": "大根堆顶最大、小根堆顶最小。"
+        }
+      ]
+    },
+    {
+      "id": "ds_graph",
+      "name": "图的表示与遍历",
+      "requires": [
+        "ds_traversal"
+      ],
+      "summary": "图用邻接矩阵或邻接表表示，遍历分深度优先 DFS 与广度优先 BFS；BFS 可求无权图最短路。",
+      "pitfall": "对非连通图只从一个顶点开始就认为遍历完成。",
+      "items": [
+        {
+          "q": "无权图最短路用？",
+          "options": [
+            "DFS",
+            "BFS",
+            "前序遍历",
+            "堆排序"
+          ],
+          "answer": 1,
+          "explain": "BFS 首次到达即最短路。"
+        }
+      ]
+    },
+    {
+      "id": "ds_shortest_path",
+      "name": "最短路径算法",
+      "requires": [
+        "ds_graph"
+      ],
+      "summary": "Dijkstra 解决非负权单源最短路（可用堆优化），Floyd 求任意两点最短路，Bellman-Ford 可处理负权边。",
+      "pitfall": "对含负权边的图直接套用 Dijkstra。",
+      "items": [
+        {
+          "q": "含负权边的单源最短路用？",
+          "options": [
+            "Dijkstra",
+            "Floyd",
+            "Bellman-Ford",
+            "BFS"
+          ],
+          "answer": 2,
+          "explain": "Bellman-Ford 可处理负权边。"
+        }
+      ]
+    }
+  ]
+}
