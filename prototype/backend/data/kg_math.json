@@ -1,0 +1,247 @@
+{
+  "subject": "高等数学（无穷级数）",
+  "chapter": "级数收敛性",
+  "nodes": [
+    {
+      "id": "series_concept",
+      "name": "级数的概念与部分和",
+      "requires": [],
+      "summary": "级数是将数列各项依次相加的无穷和，其收敛性由部分和数列 Sn 的极限定义；通项趋于 0 只是收敛的必要条件。",
+      "pitfall": "误把「通项趋于 0」当作收敛的充分条件，调和级数就是反例。",
+      "items": [
+        {
+          "q": "级数收敛的必要条件是？",
+          "options": [
+            "通项趋于 0",
+            "部分和有界",
+            "通项单调",
+            "以上都对"
+          ],
+          "answer": 0,
+          "explain": "通项趋于0是必要非充分条件。"
+        }
+      ]
+    },
+    {
+      "id": "harmonic_series",
+      "name": "调和级数的发散",
+      "requires": [
+        "series_concept"
+      ],
+      "summary": "调和级数 sum(1/n) 发散，尽管其通项 1/n 趋于 0；可用积分判别或分组放缩证明。",
+      "pitfall": "看到通项趋于0就判定收敛，忽略发散速度。",
+      "items": [
+        {
+          "q": "调和级数 sum(1/n) 的敛散性是？",
+          "options": [
+            "收敛",
+            "发散",
+            "条件收敛",
+            "无法判断"
+          ],
+          "answer": 1,
+          "explain": "调和级数发散，是经典反例。"
+        }
+      ]
+    },
+    {
+      "id": "series_convergence",
+      "name": "级数收敛判别法总览",
+      "requires": [
+        "series_concept"
+      ],
+      "summary": "正项级数常用比较判别、比值判别（达朗贝尔）、根值判别（柯西）、积分判别；一般级数还需讨论绝对与条件收敛。",
+      "pitfall": "不同判别法适用条件不同，比值判别在极限为1时失效。",
+      "items": [
+        {
+          "q": "比值判别法极限等于 1 时应？",
+          "options": [
+            "判收敛",
+            "判发散",
+            "改用其他方法",
+            "一定条件收敛"
+          ],
+          "answer": 2,
+          "explain": "极限为1时比值判别法失效。"
+        }
+      ]
+    },
+    {
+      "id": "geom_series",
+      "name": "几何级数（等比级数）",
+      "requires": [
+        "series_concept"
+      ],
+      "summary": "几何级数 sum(a*q^n) 当 |q|<1 时收敛且和为 a/(1-q)，当 |q|>=1 时发散。",
+      "pitfall": "忽略公比为负或 |q|=1 的边界情形。",
+      "items": [
+        {
+          "q": "sum(1/2^n) 的和为？",
+          "options": [
+            "1",
+            "2",
+            "发散",
+            "0"
+          ],
+          "answer": 0,
+          "explain": "a=1/2,q=1/2，和为1。"
+        }
+      ]
+    },
+    {
+      "id": "p_series",
+      "name": "p 级数",
+      "requires": [
+        "series_concept"
+      ],
+      "summary": "p 级数 sum(1/n^p) 当 p>1 时收敛、p<=1 时发散，是比较判别法最常用的参照级数。",
+      "pitfall": "把 p=1（调和级数）误判为收敛。",
+      "items": [
+        {
+          "q": "p 级数收敛的条件是？",
+          "options": [
+            "p>=1",
+            "p>1",
+            "p<1",
+            "p>0"
+          ],
+          "answer": 1,
+          "explain": "p>1 收敛。"
+        }
+      ]
+    },
+    {
+      "id": "comparison_test",
+      "name": "比较判别法与极限形式",
+      "requires": [
+        "p_series",
+        "series_convergence"
+      ],
+      "summary": "把待判正项级数与已知敛散性的 p 级数、几何级数比较，或计算两者通项之比的极限来判定。",
+      "pitfall": "对非正项级数直接套用比较判别法。",
+      "items": [
+        {
+          "q": "比较判别法适用于？",
+          "options": [
+            "任意级数",
+            "正项级数",
+            "交错级数",
+            "仅幂级数"
+          ],
+          "answer": 1,
+          "explain": "比较判别法要求正项。"
+        }
+      ]
+    },
+    {
+      "id": "ratio_test",
+      "name": "比值判别法（达朗贝尔）",
+      "requires": [
+        "series_convergence"
+      ],
+      "summary": "计算 lim(a_{n+1}/a_n)=L，L<1 收敛、L>1 发散、L=1 失效需另选方法。",
+      "pitfall": "L=1 时仍强行下结论。",
+      "items": [
+        {
+          "q": "比值判别法 L=1 说明？",
+          "options": [
+            "收敛",
+            "发散",
+            "判别法失效",
+            "条件收敛"
+          ],
+          "answer": 2,
+          "explain": "L=1 时失效。"
+        }
+      ]
+    },
+    {
+      "id": "alternating_series",
+      "name": "交错级数与莱布尼茨判别",
+      "requires": [
+        "series_convergence"
+      ],
+      "summary": "交错级数若通项单调递减且趋于 0 则收敛（莱布尼茨判别法），其误差不超过首项。",
+      "pitfall": "只验证趋于0，漏掉单调性条件。",
+      "items": [
+        {
+          "q": "莱布尼茨判别法需要？",
+          "options": [
+            "仅通项趋于0",
+            "单调递减且趋于0",
+            "绝对收敛",
+            "部分和有界"
+          ],
+          "answer": 1,
+          "explain": "单调递减且趋于0。"
+        }
+      ]
+    },
+    {
+      "id": "abs_cond_convergence",
+      "name": "绝对收敛与条件收敛",
+      "requires": [
+        "series_convergence"
+      ],
+      "summary": "若 sum|a_n| 收敛称绝对收敛；若 sum a_n 收敛但 sum|a_n| 发散称条件收敛；绝对收敛级数可任意重排。",
+      "pitfall": "混淆条件收敛与绝对收敛，误用重排性质。",
+      "items": [
+        {
+          "q": "条件收敛级数重排后？",
+          "options": [
+            "和不变",
+            "可收敛到任意值",
+            "必发散",
+            "必绝对收敛"
+          ],
+          "answer": 1,
+          "explain": "黎曼重排定理：可收敛到任意指定值。"
+        }
+      ]
+    },
+    {
+      "id": "power_series",
+      "name": "幂级数与收敛半径",
+      "requires": [
+        "series_convergence"
+      ],
+      "summary": "幂级数 sum(a_n x^n) 存在收敛半径 R，在 |x|<R 内绝对收敛，端点需单独判别。",
+      "pitfall": "忘记单独讨论收敛区间端点。",
+      "items": [
+        {
+          "q": "幂级数收敛区间端点？",
+          "options": [
+            "必收敛",
+            "必发散",
+            "需单独判别",
+            "不存在"
+          ],
+          "answer": 2,
+          "explain": "端点需单独判别。"
+        }
+      ]
+    },
+    {
+      "id": "cauchy_criterion",
+      "name": "柯西收敛准则",
+      "requires": [
+        "series_concept"
+      ],
+      "summary": "级数收敛的充要条件：对任意 eps 存在 N，使 n>N 时任意 p 都有 |a_{n+1}+...+a_{n+p}|<eps。",
+      "pitfall": "把必要条件当作充要条件。",
+      "items": [
+        {
+          "q": "柯西收敛准则是？",
+          "options": [
+            "必要条件",
+            "充分条件",
+            "充要条件",
+            "仅对正项级数"
+          ],
+          "answer": 2,
+          "explain": "是充要条件。"
+        }
+      ]
+    }
+  ]
+}
