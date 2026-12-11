@@ -1,0 +1,114 @@
+{
+  "subject": "程序设计基础",
+  "chapter": "算法与复杂度",
+  "nodes": [
+    {
+      "id": "code_complexity",
+      "name": "时间复杂度与渐进分析",
+      "requires": [],
+      "summary": "用大 O 记号描述算法运行时间随输入规模 n 的增长阶，关注最高阶项并忽略常数。",
+      "pitfall": "把最坏复杂度与平均复杂度混淆。",
+      "items": [
+        {
+          "q": "O(2n+3) 等价于？",
+          "options": [
+            "O(1)",
+            "O(n)",
+            "O(n²)",
+            "O(2ⁿ)"
+          ],
+          "answer": 1,
+          "explain": "忽略常数与低阶项。"
+        }
+      ]
+    },
+    {
+      "id": "code_binary_search",
+      "name": "二分查找",
+      "requires": [
+        "code_complexity"
+      ],
+      "summary": "在有序数组中每次取中点比较并折半，时间复杂度 O(log n)，前提是序列有序。",
+      "pitfall": "对无序数组直接用二分查找。",
+      "items": [
+        {
+          "q": "二分查找的前提？",
+          "options": [
+            "数组有序",
+            "数组无序",
+            "链表",
+            "元素唯一"
+          ],
+          "answer": 0,
+          "explain": "必须有序。"
+        }
+      ]
+    },
+    {
+      "id": "code_recursion",
+      "name": "递归与栈",
+      "requires": [
+        "code_complexity"
+      ],
+      "summary": "递归函数通过调用栈保存现场，需有基线条件；深度过大可能导致栈溢出。",
+      "pitfall": "缺少基线条件导致无限递归。",
+      "items": [
+        {
+          "q": "递归必须有？",
+          "options": [
+            "全局变量",
+            "基线条件",
+            "循环",
+            "指针"
+          ],
+          "answer": 1,
+          "explain": "必须有基线条件。"
+        }
+      ]
+    },
+    {
+      "id": "code_sorting",
+      "name": "常见排序算法",
+      "requires": [
+        "code_complexity"
+      ],
+      "summary": "快速排序平均 O(n log n)、最坏 O(n²)；归并排序稳定且最坏 O(n log n)；冒泡、插入为 O(n²)。",
+      "pitfall": "误以为快排最坏也是 O(n log n)。",
+      "items": [
+        {
+          "q": "快速排序最坏复杂度？",
+          "options": [
+            "O(n)",
+            "O(n log n)",
+            "O(n²)",
+            "O(log n)"
+          ],
+          "answer": 2,
+          "explain": "退化时 O(n²)。"
+        }
+      ]
+    },
+    {
+      "id": "code_hash",
+      "name": "哈希表",
+      "requires": [
+        "code_complexity"
+      ],
+      "summary": "哈希表用散列函数把键映射到桶，均摊 O(1) 查询；需处理冲突与负载因子。",
+      "pitfall": "忽略哈希冲突处理。",
+      "items": [
+        {
+          "q": "哈希表均摊查询复杂度？",
+          "options": [
+            "O(1)",
+            "O(log n)",
+            "O(n)",
+            "O(n²)"
+          ],
+          "answer": 0,
+          "explain": "均摊 O(1)。"
+        }
+      ]
+    }
+  ]
+}
