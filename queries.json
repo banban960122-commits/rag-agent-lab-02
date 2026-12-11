@@ -1,0 +1,12 @@
+[
+  {"query": "调和级数为什么发散", "expect": "harmonic_series"},
+  {"query": "各项绝对值加起来发散但原级数却收敛", "expect": "abs_cond_convergence"},
+  {"query": "级数收敛判别", "expect": "series_convergence"},
+  {"query": "几何级数公比小于1时的求和公式", "expect": "geom_series"},
+  {"query": "比值判别法极限等于1怎么办", "expect": "ratio_test"},
+  {"query": "每一项趋于零但部分和仍发散的例子", "expect": "harmonic_series"},
+  {"query": "正负交替的级数什么时候收敛", "expect": "alternating_series"},
+  {"query": "只看每一项越来越小就断定能加起来是有限的数吗", "expect": "series_concept"},
+  {"query": "二叉搜索树中序遍历有序", "expect": "ds_bst"},
+  {"query": "中序加什么遍历能唯一确定二叉树", "expect": "ds_traversal"}
+]
